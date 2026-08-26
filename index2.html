@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Finalizar compra</title>
+</head>
+
+<body>
+    <div class="page">
+        <header class="site-header">
+            <div class="brand">
+                <img src="logoname.png" alt="logoname" class="logo-image">
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Marcas</a></li>
+                    <li><a href="#">Lançamentos</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-dark">Carrinho</button>
+                <button class="btn btn-dark">Entrar</button>
+            </div>
+        </header>
+
+        <main class="checkout-page">
+            <div class="checkout-card">
+                <section class="checkout-summary">
+                    <div class="checkout-summary-header">
+                        <h2>Resumo da compra</h2>
+                    </div>
+
+                    <div id="checkoutItems" class="checkout-items"></div>
+
+                    <div class="checkout-total-row">
+                        <span>Total</span>
+                        <strong id="checkoutTotal">R$ 0,00</strong>
+                    </div>
+                </section>
+
+                <section>
+                    <form class="checkout-form">
+                        <div class="delivery-mode-box">
+                            <h3>Como você deseja receber?</h3>
+
+                            <label class="pickup-option selected">
+                                <input type="radio" name="deliveryMode" value="delivery" checked>
+                                <div>
+                                    <strong>Entrega em casa</strong>
+                                    <span>Informe seus dados para receber em casa.</span>
+                                </div>
+                            </label>
+
+                            <label class="pickup-option">
+                                <input type="radio" name="deliveryMode" value="pickup">
+                                <div>
+                                    <strong>Retirada em loja</strong>
+                                    <span>Você pode retirar na loja física.</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div id="deliveryFields" class="form-section">
+                            <label>
+                                Nome completo
+                                <input type="text" placeholder="Maria Silva">
+                            </label>
+
+                            <label>
+                                E-mail
+                                <input type="email" placeholder="maria@email.com">
+                            </label>
+
+                            <label>
+                                Número de telefone
+                                <input type="tel" placeholder="(11) 99999-9999">
+                            </label>
+
+                            <label>
+                                CPF
+                                <input type="text" placeholder="000.000.000-00">
+                            </label>
+
+                            <label>
+                                Endereço completo
+                                <input type="text" placeholder="Rua das Flores, 123 - Centro, São Paulo - SP">
+                            </label>
+                        </div>
+
+                        <div id="pickupFields" class="pickup-only-box hidden">
+                            <h3>Retirada em loja física</h3>
+                            <p>Seu pedido pode ser retirado em nossa loja com agendamento rápido e atendimento exclusivo.</p>
+
+                            <div class="pickup-store-info">
+                                <strong>Loja Beleza Real</strong>
+                                <span>Rua das Flores, 123 - Centro</span>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-accent" type="submit">Confirmar compra</button>
+                        <div class="checkout-message">Compra segura e protegida.</div>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>© 2026 Beleza Real</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

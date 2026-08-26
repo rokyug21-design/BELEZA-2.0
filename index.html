@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>BELEZA REAL</title>
+
+</head>
+
+<body>
+    <div class="page">
+        <header class="site-header">
+            <div class="brand">
+                <img src="logoname.png" alt="logoname" class="logo-image">
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+
+                    <li><a href="#">Marcas</a></li>
+                    <li><a href="#">Lançamentos</a></li>
+                    <li><a href="#">Sobre</a></li>
+                    <li><a href="#">Redes Sociais</a></li>
+
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <form id="searchForm" class="search-form" role="search">
+                    <label for="searchInput" class="visually-hidden">Buscar produtos</label>
+                    <input id="searchInput" class="search-input" type="search" placeholder="Buscar produto..."
+                        aria-label="Buscar produto" />
+                    <button class="btn btn-search" type="submit">🔍</button>
+                </form>
+                <button class="btn btn-dark" id="openCartButton">🛒 Carrinho</button>
+                <button class="btn btn-dark" id="openLoginButton">Entrar</button>
+                <span id="userBadge" class="user-badge hidden">Olá</span>
+                <button class="btn btn-dark hidden" id="logoutButton" type="button">Sair</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-carousel">
+                <button class="hero-arrow prev" id="heroPrev" aria-label="Promoção anterior">‹</button>
+                <div class="hero-slide-track" id="heroSlideTrack">
+                    <article class="hero-slide active">
+                        <div class="product-badge">🔥Hypado da semana</div>
+                        <div class="hero-content">
+                            <div class="hero-text">
+                                <h1>Aproveite os mais hypados🍯<br>Honey Gloss🐝</h1>
+                                <p>Gloss labial nude caramelo com brilho intenso e fórmula confortável. Perfeito para um
+                                    look sofisticado e natural.</p>
+                                <div class="actions">
+                                    <button class="btn btn-accent" id="buyButton">Confira</button>
+                                </div>
+                            </div>
+                            <div class="hero-image-wrap">
+                                <img src="hype.png" alt="Produtos de beleza em destaque" class="hero-image">
+                            </div>
+                        </div>
+                    </article>
+                    <article class="hero-slide">
+                        <div class="product-badge">🎉Lançamento</div>
+                        <div class="hero-content">
+                            <div class="hero-text">
+                                <h1>Tiara🖌️ <br>Nova coleção💆‍♀️</h1>
+                                <p>Tiara elegante para maquiar, perfeita para completar seu look.</p>
+                                <div class="actions">
+                                    <button class="btn btn-accent" id="tiaraAddToCartButton" type="button">Conheça</button>
+                                </div>
+                            </div>
+                            <div class="hero-image-wrap">
+                                <img src="tiaracarrosel.png" alt="Tiara para maquiar" class="hero-image">
+                            </div>
+                        </div>
+                    </article>
+                    <article class="hero-slide">
+                        <div class="product-badge">✨Acessórios</div>
+                        <div class="hero-content">
+                            <div class="hero-text">
+                                <h1>Mini porta joias<br>Organização elegante</h1>
+                                <p>Guarde suas peças favoritas com praticidade e estilo, mantendo tudo organizado em um
+                                    acessório delicado e funcional.</p>
+                                <div class="actions">
+                                    <button class="btn btn-accent" id="miniJewelryAddToCartButton" type="button">Ver agora</button>
+                                </div>
+                            </div>
+                            <div class="hero-image-wrap">
+                                <img src="casecarrosel.png" alt="Mini porta joias" class="hero-image">
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <button class="hero-arrow next" id="heroNext" aria-label="Próxima promoção">›</button>
+            </div>
+            <div class="hero-dots" id="heroDots">
+                <button class="hero-dot active" data-slide="0" aria-label="Slide 1">1</button>
+                <button class="hero-dot" data-slide="1" aria-label="Slide 2">2</button>
+                <button class="hero-dot" data-slide="2" aria-label="Slide 3">3</button>
+            </div>
+        </section>
+
+        <section class="instagram-section">
+            <div class="section-title">
+                <h2>Novidades do Instagram</h2>
+                <p>Produtos favoritos que estão bombando no nosso feed.</p>
+            </div>
+
+            <div class="instagram-grid">
+                <a href="https://www.instagram.com/reel/DUTex0pCYZ_/" class="story-card" aria-label="Ver detalhes do Honey Gloss">
+                    <img src="honey.png" alt="Honey Gloss" class="story-image">
+                    <div class="story-info">
+                        <span>@beleza_real_mak</span>
+                        <strong>Honey Gloss</strong>
+                    </div>
+                </a>
+
+                <a href="https://www.instagram.com/reel/DUTajwKiTcF/" class="story-card" aria-label="Ver detalhes da Gel de beijo">
+                    <img src="gelbeijavel.png" alt="Gel de beijo" class="story-image">
+                    <div class="story-info">
+                        <span>@beleza_real_mak</span>
+                        <strong>Gel de beijo</strong>
+                    </div>
+                </a>
+
+                
+            </div>
+        </section>
+
+    </div>
+    <section class="products-section">
+        <div class="section-title">
+            <h2>Produtos em destaque</h2>
+            <p>Escolha o que combina com seu estilo e rotina.</p>
+        </div>
+
+        <p id="searchResultsInfo" class="search-results-info">Busque por produtos usando nome ou descrição.</p>
+
+        <div class="products-grid">
+            <article class="product-card">
+                <div class="product-badge">🔥Hype</div>
+                <img src="honey.png" alt="Honey Gloss" class="product-image">
+                <div class="product-content">
+                    <h3>Honey Gloss</h3>
+                    <p>Gloss com brilho intenso e textura leve para um acabamento sofisticado.</p>
+                    <div class="product-bottom">
+                        <span>R$ 23,90</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Honey Gloss"
+                            data-price="23,90">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-badge">Péle✨</div>
+                <img src="mousem.png" alt="Mousse de Limpeza Bemmeloo Morango" class="product-image">
+                <div class="product-content">
+                    <h3>Mousse de Limpeza Bemmeloo Morango</h3>
+                    <p>Mousse de limpeza com fórmula suave e eficaz para uma pele limpa e saudável.</p>
+                    <div class="product-bottom">
+                        <span>R$ 16,89</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Mousse de Limpeza Bemmeloo Morango"
+                            data-price="54,90">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-badge">Segurança👜</div>
+                <img src="case.png" alt="Mini porta joias" class="product-image">
+                <div class="product-content">
+                    <h3>Mini porta joias</h3>
+                    <p>Mini porta joias para guardar suas joias favoritas de forma organizada.</p>
+                    <div class="product-bottom">
+                        <span>R$ 29,90</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Mini porta joias"
+                            data-price="29,90">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-badge">Olhos👀</div>
+                <img src="mascaramelu.png" alt="Máscara Lift" class="product-image">
+                <div class="product-content">
+                    <h3>Mascara para Cilios Melu </h3>
+                    <p>Máscara de cílios que dá volume, alonga e separa sem deixar resíduos.</p>
+                    <div class="product-bottom">
+                        <span>R$ 29,85</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Máscara Lift"
+                            data-price="29,85">Adicionar</button>
+                    </div>
+                </div>
+            </article
+            >
+
+            <article class="product-card">
+                <div class="product-badge">detalhes💕</div>
+                <img src="prisilhaflor.png" alt="prisilhaflor" class="product-image">
+                <div class="product-content">
+                    <h3>Kit 3 Presilha Piranha Prendedor Cabelo Flor Cores Vibrante</h3>
+                    <p>Kit com 3 presilhas de cores vibrantes para fixar o cabelo de forma elegante.</p>
+                    <div class="product-bottom">
+                        <span>R$ 22,80</span>
+                        <button class="add-to-cart-btn" type="button"
+                            data-name="Kit 3 Presilha Piranha Prendedor Cabelo Flor Cores Vibrante"
+                            data-price="22,80">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-badge">detalhes💕</div>
+                <img src="tiaramaqueagem.png" alt="Tiara para maquiar" class="product-image">
+                <div class="product-content">
+                    <h3>Tiara para maquiar</h3>
+                    <p>Tiara elegante para maquiar, perfeita para completar seu look.</p>
+                    <div class="product-bottom">
+                        <span>R$ 19,99</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Tiara para maquiar"
+                            data-price="19,99">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-badge">Sobrancelhas💫</div>
+                <img src="luduranasombra.png" alt="Gel de sobrancelhas ludurana" class="product-image">
+                <div class="product-content">
+                    <h3>Gel de sobrancelhas ludurana</h3>
+                    <p>Gel de sobrancelhas para definir e colorir as sobrancelhas.</p>
+                    <div class="product-bottom">
+                        <span>R$ 12,50</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Gel de sobrancelhas ludurana"
+                            data-price="12,50">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-badge">Iluminador✨</div>
+                <img src="iluminadorhuda.png" alt="Iluminador Hudabeaulty" class="product-image">
+                <div class="product-content">
+                    <h3>Iluminador Hudabeaulty</h3>
+                    <p>Iluminador com efeito iluminador para um rosto radiante e saudável.</p>
+                    <div class="product-bottom">
+                        <span>R$ 29,89</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Iluminador Hudabeaulty"
+                            data-price="29,89">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-badge">Olhos👀</div>
+                <img src="corretivohuda.png" alt="Corretivo/contorno Hudabeaulty" class="product-image">
+                <div class="product-content">
+                    <h3>Corretivo/contorno Hudabeaulty</h3>
+                    <p>Corretivo e contorno com acabamento natural e cobertura completa.</p>
+                    <div class="product-bottom">
+                        <span>R$ 27,99</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Corretivo/contorno Hudabeaulty"
+                            data-price="27,99">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-badge">Spray✨</div>
+                <img src="brumaglow.png" alt="Bruma Glow Prata da marca Lady Beauty." class="product-image">
+                <div class="product-content">
+                    <h3>Bruma Glow Prata da marca Lady Beauty</h3>
+                    <p>Bruma com efeito iluminador para um rosto radiante e saudável.</p>
+                    <div class="product-bottom">
+                        <span>R$ 19,99</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Bruma Glow Prata da marca Lady Beauty."
+                            data-price="19,99">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-badge">Spray✨</div>
+                <img src="brumarose.png" alt="Bruma Glow Rosa da marca Lady Beauty." class="product-image">
+                <div class="product-content">
+                    <h3>Bruma Glow Rosa da marca Lady Beauty</h3>
+                    <p>Bruma com efeito iluminador para um rosto radiante e saudável.</p>
+                    <div class="product-bottom">
+                        <span>R$ 19,99</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Bruma Glow Rosa da marca Lady Beauty."
+                            data-price="19,99">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-badge">Pele✨</div>
+                <img src="mascarasafira.png" alt="Máscara de skincara safira ." class="product-image">
+                <div class="product-content">
+                    <h3>Máscara de skincara safira com carvão ativado</h3>
+                    <p>Máscara com efeito iluminador para um rosto radiante e saudável e com carvão ativado.</p>
+                    <div class="product-bottom">
+                        <span>R$ 24,99</span>
+                        <button class="add-to-cart-btn" type="button"
+                            data-name="Máscara de skincara safira com carvão ativado ."
+                            data-price="24    ,99">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-badge">Pele✨</div>
+                <img src="gelbeijavel.png" alt="Gel Beijável Phallebeauty Morango " class="product-image">
+                <div class="product-content">
+                    <h3>Gel Beijável Phallebeauty Morango </h3>
+                    <p>Gel de beijo para pele com sabor e cheirinho de morango.</p>
+                    <div class="product-bottom">
+                        <span>R$ 36,99</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Gel Beijável Phallebeauty Morango "
+                            data-price="36,99">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-badge">Olhos👀</div>
+                <img src="DelineadorGlam.png" alt="Delineador Glam" class="product-image">
+                <div class="product-content">
+                    <h3>Delineador Glam</h3>
+                    <p>Delineador de olhos com acabamento duradouro e pigmentação intensa.</p>
+                    <div class="product-bottom">
+                        <span>R$ 12,99</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Delineador Glam"
+                            data-price="12,99">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-badge">Pele✨</div>
+                <img src="bemmequeroserun1.png" alt="Sérum Ácido Hialurônico" class="product-image">
+                <div class="product-content">
+                    <h3>Sérum Ácido Hialurônico Bem me quero</h3>
+                    <p>Sérum com ácido hialurônico para hidratação profunda e suavização de linhas de expressão.</p>
+                    <div class="product-bottom">
+                        <span>R$ 29,99</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Sérum Ácido Hialurônico"
+                            data-price="29,99">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-badge">Pele✨</div>
+                <img src="bemmequeroserum2.png" alt="Sérum colagino " class="product-image">
+                <div class="product-content">
+                    <h3>Sérum colagino Bem me quero</h3>
+                    <p>Sérum com colágeno para hidratação profunda e suavização de linhas de expressão.</p>
+                    <div class="product-bottom">
+                        <span>R$ 29,99</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Sérum colagino Bem me quero"
+                            data-price="29,99">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-badge">Pele✨</div>
+                <img src="bemmequeroserumrs.png" alt="Sérum Rosa Mesquita " class="product-image">
+                <div class="product-content">
+                    <h3>Sérum Rosa Mesquita Bem me quero</h3>
+                    <p>Sérum de rosa mesquita para hidratação profunda e suavização de linhas de expressão.</p>
+                    <div class="product-bottom">
+                        <span>R$ 29,99</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Sérum Rosa Mesquita Bem me quero"
+                            data-price="29,99">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-badge">Pele✨</div>
+                <img src="bemmequeroserumvc.png" alt="Sérum Vitamina C" class="product-image">
+                <div class="product-content">
+                    <h3>Sérum Vitamina C Bem me quero</h3>
+                    <p>Sérum de vitamina C para hidratação profunda e suavização de linhas de expressão.</p>
+                    <div class="product-bottom">
+                        <span>R$ 29,99</span>
+                        <button class="add-to-cart-btn" type="button" data-name="Sérum Vitamina C Bem me quero"
+                            data-price="29,99">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+        </div>
+    </section>
+    </section>
+
+    </div>
+
+    <div id="cartPanel" class="cart-panel">
+        <div class="cart-panel-header">
+            <div>
+                <h3>Seu carrinho</h3>
+                <p class="cart-subtitle">Escolha quantidade e forma de pagamento</p>
+            </div>
+            <button id="closeCart" class="cart-close">×</button>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <div class="empty-cart">
+                <strong>Seu carrinho está vazio</strong>
+                <p>Adicione produtos e personalize sua compra aqui.</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="cart-summary-row">
+                    <span>Itens</span>
+                    <strong id="cartCount">0</strong>
+                </div>
+                <div class="cart-summary-row">
+                    <span>Subtotal</span>
+                    <strong id="cartSubtotal">R$ 0,00</strong>
+                </div>
+            </div>
+            <a class="btn btn-accent cart-checkout-btn disabled" href="index2.html">Finalizar compra</a>
+        </div>
+    </div>
+
+    <div id="loginModal" class="login-modal hidden" aria-hidden="true">
+        <div class="login-modal-backdrop" data-close-login="true"></div>
+        <div class="login-modal-panel login-modal-shell" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <button type="button" class="login-close" id="closeLoginModal" aria-label="Fechar login">×</button>
+
+            <div class="login-modal-content">
+                <aside class="login-brand-panel">
+                    <span class="login-brand-badge">BELEZA REAL</span>
+                    <h3 id="loginTitle">Sua melhor versão começa aqui.</h3>
+                    <p> Acesse promoções exclusivas, salve seus favoritos e acompanhe suas compras em um clique. </p>
+
+                    <ul class="login-benefits">
+                        <li>Ofertas exclusivas para membros</li>
+                        <li>Compras rápidas e personalizadas</li>
+                        <li>Histórico e favoritos em sua conta</li>
+                    </ul>
+                </aside>
+
+                <div class="login-form-panel">
+                    <div class="login-tabs" role="tablist" aria-label="Escolha de autenticação">
+                        <button type="button" class="login-tab active" data-auth-mode="login" role="tab" aria-selected="true">Entrar</button>
+                        <button type="button" class="login-tab" data-auth-mode="register" role="tab" aria-selected="false">Criar conta</button>
+                    </div>
+
+                    <form id="loginForm" class="login-form" data-auth-mode="login" novalidate>
+                        <label id="registerNameGroup" class="hidden">
+                            Nome completo
+                            <input type="text" id="registerName" placeholder="Seu nome" autocomplete="name">
+                        </label>
+
+                        <label>
+                            E-mail
+                            <input type="email" id="loginEmail" placeholder="seu@email.com" required autocomplete="email">
+                        </label>
+
+                        <label>
+                            Senha
+                            <input type="password" id="loginPassword" placeholder="Sua senha" required autocomplete="current-password">
+                        </label>
+
+                        <label id="registerConfirmGroup" class="hidden">
+                            Confirmar senha
+                            <input type="password" id="loginPasswordConfirm" placeholder="Repita sua senha" autocomplete="new-password">
+                        </label>
+
+                        <label id="registerAddressGroup" class="hidden">
+                            Endereço completo
+                            <input type="text" id="registerAddress" placeholder="Rua, número, bairro, cidade" autocomplete="street-address">
+                        </label>
+
+                        <div class="login-row">
+                            <label class="remember-me">
+                                <input type="checkbox" id="rememberMe" checked>
+                                <span>Lembrar de mim</span>
+                            </label>
+                            <a href="#" class="login-link">Esqueci a senha</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-accent login-submit">Entrar</button>
+
+                        <div class="divider">
+                            <span>ou continue com</span>
+                        </div>
+
+                        <div class="social-login">
+                            <button type="button" class="social-login-btn google-login-btn" id="googleLoginButton">
+                                <span class="google-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" role="img" aria-label="Google logo">
+                                        <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.9-5.4 3.9-3.2 0-5.8-2.6-5.8-5.9s2.6-5.9 5.8-5.9c1.8 0 3.1.8 3.8 1.4l2.6-2.6C16.9 3.3 14.7 2.4 12 2.4 6.9 2.4 2.7 6.6 2.7 11.7S6.9 21 12 21c6.9 0 11.4-4.8 11.4-11.6 0-.8-.1-1.5-.2-2.1H12z"/>
+                                        <path fill="#34A853" d="M3.9 7.1l3.6 2.7c1-1.9 3-3.2 4.5-3.2 1.8 0 3.1.8 3.8 1.4l2.6-2.6C16.9 3.3 14.7 2.4 12 2.4 7.9 2.4 4.5 4.8 3.9 7.1z"/>
+                                        <path fill="#FBBC05" d="M3.9 16.3c1.1 2.2 3.5 3.7 8.1 3.7 2.4 0 4.4-.9 5.9-2.3l-2.9-2.4c-.8.6-1.9 1-3 1-2.5 0-4.7-1.7-5.5-4.1l-3.4 2.6c.8 2.1 2.7 4.5 6.8 4.5z"/>
+                                        <path fill="#4285F4" d="M12 21c2.4 0 4.4-.8 5.9-2.3l-2.9-2.4c-.8.6-1.9 1-3 1-2.5 0-4.7-1.7-5.5-4.1l-3.4 2.6C2.7 18.6 6.8 21 12 21z"/>
+                                    </svg>
+                                </span>
+                                <span>Continuar com Google</span>
+                            </button>
+                            <button type="button" class="social-login-btn">Instagram</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>© 2026 Beleza Real </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
